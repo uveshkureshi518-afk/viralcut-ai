@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: viralcut-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: OUT_HEIGHT        # 1280 = 720x1280 output; the free plan cannot render 1080p in reasonable time
+        value: "1280"
+      - key: RENDER_PRESET
+        value: ultrafast
+      - key: FFMPEG_THREADS
+        value: "1"
+      - key: MAX_VIDEO_MINUTES
+        value: "20"
+      - key: MAX_UPLOAD_MB
+        value: "300"
