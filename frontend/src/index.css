@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
